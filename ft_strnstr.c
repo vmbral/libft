@@ -33,3 +33,11 @@ char	*ft_strnstr(const char *str, const char *par, size_t len)
 	}
 	return (NULL);
 }
+#include <stdio.h>
+int main()
+{
+  const char *s = "hello hi";
+  const char *apr = "lo";
+  char *f = ft_strnstr(s,apr,8);
+  printf("%s",f);
+}

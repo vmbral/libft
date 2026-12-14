@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-
+#include <stdio.h>
 void	*ft_memmove(void *dest, const void *src, size_t n)
 {
 	const unsigned char	*local_src;
@@ -27,6 +27,7 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 		i = n;
 		while (i--)
 			local_dest[i] = local_src[i];
+    printf("teast");
 	}
 	else
 	{
@@ -38,4 +39,12 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 		}
 	}
 	return (dest);
+}
+
+int main()
+{
+  char s[11] = "hello world";
+  char d[20];
+  ft_memmove((char *)d,(void *)s,10);
+  printf("%s",(char *)d);
 }

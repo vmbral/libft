@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_splite.c                                        :+:      :+:    :+:   */
+/*   ft_split.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: alnour <alnour@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -9,30 +9,22 @@
 /*   Updated: 2026/10/19 08:25:10 by alnour           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 static int	calc_word(char const *s, char c)
 {
 	int	i;
-	int	fl;
-	int	word;
+	int	count;
 
 	i = 0;
-	fl = 0;
-	word = 0;
+	count = 0;
 	while (s[i] != '\0')
 	{
-		if (s[i] != c && fl == 0)
-		{
-			word++;
-			fl = 1;
-		}
-		else if (s[i] == c)
-			fl = 0;
+		if (s[i] != c && (s[i + 1] == c || s[i + 1] == '\0'))
+			count++;
 		i++;
 	}
-	return (word);
+	return (count);
 }
 
 static int	calc_len(char const *s, char c)
@@ -47,58 +39,58 @@ static int	calc_len(char const *s, char c)
 
 static void	*memory_ck(char **value, int j)
 {
-  int	i;
+	int	i;
 
-  i = 0;
-  while (i < j)
-  {
-    free(value[i]);
-    i++;
-  }
-  free(value);
-  return (NULL);
+	i = 0;
+	while (i < j)
+	{
+		free(value[i]);
+		i++;
+	}
+	free(value);
+	return (NULL);
 }
 
 static int	take_word(char **dst, char const *s, char c, int *i)
 {
-  int	len;
+	int	len;
 
-  while (s[*i] && s[*i] == c)
-    (*i)++;
-  if (s[*i] == '\0')
-  {
-    *dst = NULL;
-    return (1);
-  }
-  len = calc_len(s + *i, c);
-  *dst = ft_substr(s, *i, len);
-  *i += len;
-  if (!*dst)
-    return (0);
-  return (1);
+	while (s[*i] && s[*i] == c)
+		(*i)++;
+	if (s[*i] == '\0')
+	{
+		*dst = NULL;
+		return (1);
+	}
+	len = calc_len(s + *i, c);
+	*dst = ft_substr(s, *i, len);
+	*i += len;
+	if (!*dst)
+		return (0);
+	return (1);
 }
 
 char	**ft_split(char const *s, char c)
 {
-  char	**value;
-  int		i;
-  int		j;
+	char	**value;
+	int		i;
+	int		j;
 
-  if (!s)
-    return (NULL);
-  value = malloc(sizeof(char *) * (calc_word(s, c) + 1));
-  if (!value)
-    return (NULL);
-  i = 0;
-  j = 0;
-  while (s[i] != '\0')
-  {
-    if (!take_word(&value[j], s, c, &i))
-      return (memory_ck(value, j));
-    if (!value[j])
-      break ;
-    j++;
-  }
-  value[j] = NULL;
-  return (value);
+	if (!s)
+		return (NULL);
+	value = malloc(sizeof(char *) * (calc_word(s, c) + 1));
+	if (!value)
+		return (NULL);
+	i = 0;
+	j = 0;
+	while (s[i] != '\0')
+	{
+		if (!take_word(&value[j], s, c, &i))
+			return (memory_ck(value, j));
+		if (!value[j])
+			break ;
+		j++;
+	}
+	value[j] = NULL;
+	return (value);
 }

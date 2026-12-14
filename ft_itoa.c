@@ -12,14 +12,14 @@
 
 #include "libft.h"
 
-int	calc_len(unsigned int local_n)
+static int	calc_len(unsigned int local_n)
 {
 	if (local_n < 10)
 		return (1);
 	return (calc_len(local_n / 10) + 1);
 }
 
-char	*tr_int(unsigned int local_n, char *value, int *i)
+static char	*tr_int(unsigned int local_n, char *value, int *i)
 {
 	if (local_n >= 10)
 		tr_int(local_n / 10, value, i);

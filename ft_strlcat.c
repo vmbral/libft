@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <stdio.h>
 
 size_t	ft_strlcat(char *dst, const char *src, size_t size)
 {
@@ -37,4 +38,15 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	}
 	dst[j] = '\0';
 	return (ln_des + ln);
+}
+
+int main()
+{
+  size_t o;
+  char d[21];
+  char const *s = "hello world";
+  o = ft_strlcat(d,s,0);
+  printf("%ld",o);
+
+  return (0);
 }
