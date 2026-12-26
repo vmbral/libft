@@ -1,75 +1,92 @@
-*This project has been created as part of the 42 curriculum by alnour.*
+# Libft
+
+<p>
+  <img src="https://img.shields.io/badge/42-Project-0f766e?style=flat-square&logo=42&logoColor=white" alt="42 project" />
+  <img src="https://img.shields.io/badge/language-C-00599C?style=flat-square&logo=c&logoColor=white" alt="C" />
+  <img src="https://img.shields.io/badge/build-Make-427819?style=flat-square&logo=gnumake&logoColor=white" alt="Make" />
+</p>
+
+> This project has been created as part of the 42 curriculum by **alnour**.
 
 ## Description
 
-Libft is the foundational project of the 42 school curriculum. The objective is to create a custom C library (`libft.a`) that implements standard C library functions (libc) along with supplementary utilities for memory management, string manipulation, file descriptor operations, and singly linked list management. 
+**Libft** is the foundational project of the 42 curriculum: a personal C library (`libft.a`) that reimplements a set of standard libc functions and adds utilities for string manipulation, memory management, file-descriptor output, and singly linked lists.
 
-Building this library from scratch provides a deep understanding of standard functions, pointer arithmetic, dynamic memory allocation, and algorithmic structures, creating a reusable toolkit for all subsequent C projects at 42.
+Everything is written from scratch to build a solid understanding of pointers, manual memory management, dynamic allocation, and reusable C code that supports the rest of the 42 cursus.
 
-## Instructions
+## Build
 
-### Compilation
+The library is built with `cc`, `make`, and the mandatory flags `-Wall -Wextra -Werror`.
 
-The library is compiled using `make` with the mandatory flags `-Wall -Wextra -Werror`:
+| Command | What it does |
+| :--- | :--- |
+| `make` or `make all` | Compiles every source file and creates `libft.a` |
+| `make clean` | Removes compiled object files (`.o`) |
+| `make fclean` | Removes object files and `libft.a` |
+| `make re` | Rebuilds the library from scratch (`fclean` + `all`) |
 
-* `make` or `make all`: Compiles all source files and creates `libft.a`.
-* `make clean`: Deletes compiled object files (`.o`).
-* `make fclean`: Removes object files and `libft.a`.
-* `make re`: Performs a full re-compilation.
+## Usage
 
-### Usage
-
-To integrate `libft.a` into a project, include the header file in your code:
+Include the header in your source file:
 
 ```c
 #include "libft.h"
 ```
 
-When compiling your C executable, link the static library using `cc`:
+Link the static library when compiling:
 
 ```bash
 cc main.c -L. -lft -o my_program
 ```
 
+## Functions
+
+### Part 1 — Libc reimplementations
+
+| Category | Functions |
+| :--- | :--- |
+| Character checks | `ft_isalpha` · `ft_isdigit` · `ft_isalnum` · `ft_isascii` · `ft_isprint` |
+| Case conversion | `ft_toupper` · `ft_tolower` |
+| Strings | `ft_strlen` · `ft_strlcpy` · `ft_strlcat` · `ft_strchr` · `ft_strrchr` · `ft_strncmp` · `ft_strnstr` · `ft_strdup` |
+| Memory | `ft_memset` · `ft_bzero` · `ft_memcpy` · `ft_memmove` · `ft_memchr` · `ft_memcmp` · `ft_calloc` |
+| Conversion | `ft_atoi` |
+
+### Part 2 — Additional utilities
+
+| Category | Functions |
+| :--- | :--- |
+| Allocation & formatting | `ft_substr` · `ft_strjoin` · `ft_strtrim` · `ft_split` · `ft_itoa` |
+| String mapping & iteration | `ft_strmapi` · `ft_striteri` |
+| File-descriptor output | `ft_putchar_fd` · `ft_putstr_fd` · `ft_putendl_fd` · `ft_putnbr_fd` |
+
+### Part 3 — Linked lists
+
+| Function | Description |
+| :--- | :--- |
+| `ft_lstnew` | Creates and initializes a new list node |
+| `ft_lstadd_front` | Prepends a node to the beginning of a list |
+| `ft_lstsize` | Counts the total number of elements in a list |
+| `ft_lstlast` | Returns the final node of a list |
+| `ft_lstadd_back` | Appends a node to the end of a list |
+| `ft_lstdelone` | Deallocates a node's content with a custom `del` function, then frees the node |
+| `ft_lstclear` | Clears and frees an entire list |
+| `ft_lstiter` | Applies a function to every node's content |
+| `ft_lstmap` | Builds a new list by applying a function to each node's content |
+
 ## Resources
 
-### References & Learning Materials
-* [C Programming - Pointers Course (YouTube - freeCodeCamp)](https://youtu.be/zuegQmMdy8M) - In-depth guide on memory, pointers, and dynamic memory allocation.
-* [Makefile Tutorial by Example](https://makefiletutorial.com/) - Essential guide for writing clean and effective Makefiles.
-* [Linux Programmer's Manual (man pages)](https://man7.org/linux/man-pages/) - Detailed specification for standard C libc functions.
-* [GNU C Library (glibc) Documentation](https://www.gnu.org/software/libc/manual/) - Implementation guidelines for memory and string routines.
+- [C Programming — Pointers Course (freeCodeCamp)](https://youtu.be/zuegQmMdy8M) — pointers, memory, and dynamic allocation
+- [Makefile Tutorial by Example](https://makefiletutorial.com/) — writing clean Makefiles
+- [Linux Programmer's Manual](https://man7.org/linux/man-pages/) — libc function specifications
+- [GNU C Library Documentation](https://www.gnu.org/software/libc/manual/) — memory and string routines
+- [libftTester](https://github.com/Tripouille/libftTester) and [Libftest](https://github.com/jtoty/Libftest) — community testers
 
-### AI Usage Disclosure
+## AI Usage Disclosure
+
 In accordance with 42 curriculum guidelines, AI tools (**Gemini**, **NotebookLM**, and **Claude**) were utilized as learning assistants during this project. Specifically, AI was used for:
-* **Concept Clarification**: Understanding memory alignment, function pointers, and edge-case behavior in libc standards.
-* **Debugging Assistance**: Diagnosing build failures, test suite errors (e.g., `libftTester`), and memory leaks detected by Valgrind.
-* **Test Design**: Brainstorming edge cases (such as NULL pointers, extreme integer bounds, and allocation failures) to test code robustness.
 
-*AI tools were strictly used for learning and reasoning support; no function code or library logic was directly generated or copied.*
+- **Concept clarification** — understanding memory alignment, function pointers, and edge-case behavior in libc standards.
+- **Debugging assistance** — diagnosing build failures, test suite errors (e.g., `libftTester`), and memory leaks detected by Valgrind.
+- **Test design** — brainstorming edge cases such as `NULL` pointers, extreme integer bounds, and allocation failures.
 
-## Library Functions
-
-### Part 1: Libc Functions
-Re-implementations of standard C library functions:
-* **Character Types**: `ft_isalpha`, `ft_isdigit`, `ft_isalnum`, `ft_isascii`, `ft_isprint`
-* **String Processing**: `ft_strlen`, `ft_strlcpy`, `ft_strlcat`, `ft_strchr`, `ft_strrchr`, `ft_strncmp`, `ft_strnstr`, `ft_strdup`
-* **Memory Management**: `ft_memset`, `ft_bzero`, `ft_memcpy`, `ft_memmove`, `ft_memchr`, `ft_memcmp`, `ft_calloc`
-* **Conversions**: `ft_toupper`, `ft_tolower`, `ft_atoi`
-
-### Part 2: Additional Functions
-Custom utility functions for strings, formatted numbers, and file descriptors:
-* **Allocation & Formatting**: `ft_substr`, `ft_strjoin`, `ft_strtrim`, `ft_split`, `ft_itoa`
-* **String Mapping & Iteration**: `ft_strmapi`, `ft_striteri`
-* **File Descriptor Output**: `ft_putchar_fd`, `ft_putstr_fd`, `ft_putendl_fd`, `ft_putnbr_fd`
-
-### Part 3: Linked List Functions
-Utility functions for managing singly linked lists using the `t_list` structure:
-* `ft_lstnew`: Creates and initializes a new list node.
-* `ft_lstadd_front`: Prepends a node to the beginning of a list.
-* `ft_lstsize`: Counts total elements in a list.
-* `ft_lstlast`: Retrieves the final node of a list.
-* `ft_lstadd_back`: Appends a node to the end of a list.
-* `ft_lstdelone`: Deallocates content and node via a custom deletion function.
-* `ft_lstclear`: Clears and frees an entire list.
-* `ft_lstiter`: Applies a function to every node's content in a list.
-* `ft_lstmap`: Generates a new transformed list by applying a function across nodes.
+AI tools were used strictly for learning and reasoning support; no function code or library logic was directly generated or copied.
